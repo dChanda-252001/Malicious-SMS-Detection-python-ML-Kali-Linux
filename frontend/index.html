@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Malicious URL Detector</title>
+</head>
+<body>
+
+<h2>🔐 Malicious URL Detector</h2>
+
+<input type="text" id="urlInput" placeholder="Enter URL" size="50">
+<button onclick="checkURL()">Check</button>
+
+<p id="result"></p>
+
+<script>
+async function checkURL() {
+    let url = document.getElementById("urlInput").value;
+
+    if (!url) {
+        alert("Please enter a URL");
+        return;
+    }
+
+    try {
+        let res = await fetch("http://127.0.0.1:5000/check", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ url: url })
+        });
+
+        let data = await res.json();
+        document.getElementById("result").innerText = data.result;
+
+    } catch (error) {
+        console.error(error);
+        alert("Error connecting to backend!");
+    }
+}
+</script>
+
+</body>
+</html>
